@@ -1,0 +1,55 @@
+---
+title: "Quarto Practice"
+format: html
+execute: 
+  warning: false
+editor: visual
+---
+
+Suppressing warning and messages Just for this code chunk signs
+
+```{r}
+#| warning: false # writing this above will set the options globaly
+#| message: false
+library(tidyverse)
+```
+
+```{r}
+# return the first 6 lines of the starwars data
+head(starwars)
+
+# return the dimensions of the star wars data
+dim(starwars)
+```
+
+Showing output but not code
+
+```{r}
+#| warning: false
+#| echo: false # removes warning from appearing and code change to influde: false will remove all
+ggplot(data = starwars, aes(x = height, y = mass)) + 
+  geom_point() +
+  labs(x = "Height (cm)",
+       y = "Mass (kg)")
+```
+
+Show only code and output
+
+```{r}
+#| warning: false
+#| fig-cap: "caption text"
+#| fig-alt: "fig alt text"
+ggplot(data = starwars, aes(x = height)) + 
+  geom_histogram(color = "coral", fill = "purple")
+```
+
+Find summary stats for Star Wars characters
+
+```{r}
+sw_height_mean <- mean(starwars$height,  na.rm = TRUE)
+sw_height_median <- median(starwars$height, na.rm = TRUE)
+sw_height_var <- var(starwars$height, na.rm = TRUE)
+sw_height_sd <- sd(starwars$height, na.rm = TRUE)
+```
+
+The mean height of the characters in Star Wars is `r round(sw_height_mean, 1)` centimeters.
